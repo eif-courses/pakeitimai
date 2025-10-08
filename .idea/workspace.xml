@@ -22,7 +22,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b33453e2-6e4e-407e-bdee-e7435cb71ba9" name="Default" comment="updated list new semester">
+    <list default="true" id="b33453e2-6e4e-407e-bdee-e7435cb71ba9" name="Default" comment="updated teacher list">
+      <change afterPath="$PROJECT_DIR$/index_copy.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
     </list>
@@ -48,12 +49,12 @@
     &quot;assignee&quot;: &quot;eif-courses&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/eif-courses/pakeitimai.git",
-    "accountId": "116dccc3-c6ff-4109-ac18-c84939d6c426"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/eif-courses/pakeitimai.git&quot;,
+    &quot;accountId&quot;: &quot;116dccc3-c6ff-4109-ac18-c84939d6c426&quot;
   }
-}]]></component>
+}</component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
@@ -61,7 +62,6 @@
   &quot;associatedIndex&quot;: 7
 }</component>
   <component name="ProjectId" id="1RYtoIVbuNRMfumXrGWZtxqjFiM" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -73,6 +73,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "WebServerToolWindowFactoryState": "false",
     "git-widget-placeholder": "master",
+    "last_opened_file_path": "D:/Programos/pakeitimai",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -82,11 +83,12 @@
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Programos\pakeitimai" />
+      <recent name="C:\Users\Marius\Desktop\pakeitimai-master\pakeitimai-beta-v2" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Marius\WebstormProjects\pakeitimai" />
-    </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\Marius\Desktop\pakeitimai-master\pakeitimai-beta-v2" />
     </key>
   </component>
   <component name="RunManager">
@@ -109,7 +111,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-WS-243.25659.40" />
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-WS-252.26830.93" />
       </set>
     </attachedChunks>
   </component>
@@ -170,7 +172,9 @@
       <workItem from="1653852274558" duration="910000" />
       <workItem from="1653859906986" duration="2709000" />
       <workItem from="1730147838365" duration="1973000" />
-      <workItem from="1741107123650" duration="841000" />
+      <workItem from="1741107123650" duration="1011000" />
+      <workItem from="1741821193114" duration="11000" />
+      <workItem from="1759946028440" duration="2290000" />
     </task>
     <task id="LOCAL-00001" summary="dfade">
       <created>1522772271579</created>
@@ -291,7 +295,15 @@
       <option name="project" value="LOCAL" />
       <updated>1634039724103</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="updated teacher list">
+      <option name="closed" value="true" />
+      <created>1741108824898</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1741108824898</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TodoView">
@@ -322,6 +334,7 @@
     <MESSAGE value="production ready" />
     <MESSAGE value="production ready fixed LInK" />
     <MESSAGE value="updated list new semester" />
-    <option name="LAST_COMMIT_MESSAGE" value="updated list new semester" />
+    <MESSAGE value="updated teacher list" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated teacher list" />
   </component>
 </project>
