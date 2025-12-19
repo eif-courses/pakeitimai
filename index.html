@@ -457,6 +457,7 @@
             if (user) {
                 $("#login").hide();
                 loadStaticData();
+                cleanupOldRecords(); // Clean up records older than 14 days
                 readAndDisplayData();
             } else {
                 $("#login").show();
@@ -642,6 +643,54 @@
         }
     }
 
+    // Cleanup old records (keep only last 14 days)
+    function cleanupOldRecords() {
+        const playersRef = firebase.database().ref("user-posts/");
+        const daysToKeep = 14;
+        const cutoffDate = new Date();
+        cutoffDate.setDate(cutoffDate.getDate() - daysToKeep);
+        cutoffDate.setHours(0, 0, 0, 0);
+
+        playersRef.once('value', function(snapshot) {
+            const data = snapshot.val();
+            if (!data) return;
+
+            const updates = {};
+            let deletedCount = 0;
+
+            Object.entries(data).forEach(([key, record]) => {
+                if (record.date) {
+                    let recordDate = null;
+
+                    // Try parsing YYYY-MM-DD format first
+                    if (/^\d{4}-\d{2}-\d{2}$/.test(record.date)) {
+                        recordDate = new Date(record.date + 'T00:00:00');
+                    } else {
+                        // Try parsing other formats like "Mon Jan 06 2025"
+                        recordDate = new Date(record.date);
+                    }
+
+                    if (recordDate && !isNaN(recordDate.getTime()) && recordDate < cutoffDate) {
+                        updates['/user-posts/' + key] = null;
+                        deletedCount++;
+                    }
+                }
+            });
+
+            if (deletedCount > 0) {
+                firebase.database().ref().update(updates)
+                    .then(() => {
+                        console.log(`Cleanup: Deleted ${deletedCount} old records (older than ${daysToKeep} days)`);
+                    })
+                    .catch(error => {
+                        console.error("Cleanup failed:", error);
+                    });
+            } else {
+                console.log("Cleanup: No old records to delete");
+            }
+        });
+    }
+
     // Write new post
     function writeNewPost(date, destytojas, auditorija, grupe, paskaita) {
         let postData = {
@@ -687,16 +736,43 @@
         return firebase.database().ref().update(updates);
     }
 
+    // Helper function to check if record date matches selected date
+    function isDateMatch(recordDate, selectedDate) {
+        // selectedDate is in YYYY-MM-DD format from picker
+        if (recordDate === selectedDate) {
+            return true;
+        }
+
+        // Try parsing record date and compare
+        let parsedRecord = null;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(recordDate)) {
+            parsedRecord = new Date(recordDate + 'T00:00:00');
+        } else {
+            // Handle formats like "Mon Jan 06 2025"
+            parsedRecord = new Date(recordDate);
+        }
+
+        if (parsedRecord && !isNaN(parsedRecord.getTime())) {
+            const selectedParsed = new Date(selectedDate + 'T00:00:00');
+            return parsedRecord.getFullYear() === selectedParsed.getFullYear() &&
+                   parsedRecord.getMonth() === selectedParsed.getMonth() &&
+                   parsedRecord.getDate() === selectedParsed.getDate();
+        }
+
+        return false;
+    }
+
     // Read and display data
     function readAndDisplayData() {
         document.getElementById("pakeitimai").innerHTML = '<th>Paskaita</th><th>Grupė</th><th>Dėstytojas</th><th>Auditorija</th><th colspan="2">Data</th>';
         const playersRef = firebase.database().ref("user-posts/");
+        const selectedDate = picker.toString('YYYY-MM-DD');
 
         playersRef.orderByChild("paskaita").on("child_added", function (data, prevChildKey) {
             let newPlayer = data.val();
             let pakeitimaiDiv = document.getElementById("pakeitimai");
 
-            if (newPlayer.date === picker.toString('YYYY-MM-DD')) {
+            if (isDateMatch(newPlayer.date, selectedDate)) {
                 pakeitimaiDiv.innerHTML += '<tr id="' + data.key + '">' +
                     '<td>' + newPlayer.paskaita + '</td>' +
                     '<td>' + newPlayer.grupe + '</td>' +
